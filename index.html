@@ -2,32 +2,170 @@
 <html>
 <head>
     <title>PyroMart Shop</title>
-</head>
-<body style="text-align:center; font-family:Arial;">
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f1f3f6;
+        }
 
-    <h1>🔥 Welcome to PyroMart</h1>
+        header {
+            background: #2874f0;
+            color: white;
+            padding: 15px;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px gray;
+            text-align: center;
+        }
+
+        button {
+            background: #fb641b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 200px;
+        }
+
+        .section {
+            margin-top: 25px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🔥 PyroMart Online Shop</header>
+
+<div class="container">
 
     <h2>🛍️ Products</h2>
-    <p>Rockets | Bombs | Sparklers | Flower Pots</p>
 
-    <h2>📦 Place Order</h2>
-    <input type="text" placeholder="Enter Product"><br><br>
-    <input type="number" placeholder="Quantity"><br><br>
-    <button onclick="placeOrder()">Place Order</button>
+    <div class="products">
+        <div class="card">
+            <h3>🚀 Rockets</h3>
+            <p>₹150</p>
+            <button onclick="selectProduct('Rockets',150)">Buy</button>
+        </div>
 
-    <h2>🚚 Track Order</h2>
-    <input type="text" placeholder="Enter Order ID"><br><br>
-    <button onclick="trackOrder()">Track</button>
+        <div class="card">
+            <h3>💣 Bombs</h3>
+            <p>₹200</p>
+            <button onclick="selectProduct('Bombs',200)">Buy</button>
+        </div>
 
-    <script>
-        function placeOrder() {
-            alert("Order Placed Successfully!");
+        <div class="card">
+            <h3>✨ Sparklers</h3>
+            <p>₹50</p>
+            <button onclick="selectProduct('Sparklers',50)">Buy</button>
+        </div>
+
+        <div class="card">
+            <h3>🌼 Flower Pots</h3>
+            <p>₹120</p>
+            <button onclick="selectProduct('Flower Pots',120)">Buy</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📦 Order Details</h2>
+        <input type="text" id="product" placeholder="Selected Product" readonly><br>
+        <input type="number" id="qty" placeholder="Enter Quantity"><br>
+        <button onclick="placeOrder()">Place Order</button>
+    </div>
+
+    <div class="section">
+        <h2>💳 Payment</h2>
+        <select id="payment">
+            <option>UPI</option>
+            <option>Card</option>
+            <option>Cash on Delivery</option>
+        </select><br><br>
+        <button onclick="makePayment()">Pay Now</button>
+    </div>
+
+    <div class="section">
+        <h2>🚚 Track Order</h2>
+        <input type="text" id="orderId" placeholder="Enter Order ID"><br>
+        <button onclick="trackOrder()">Track</button>
+    </div>
+
+</div>
+
+<script>
+    let selectedPrice = 0;
+    let currentOrderId = "";
+
+    function selectProduct(name, price) {
+        document.getElementById("product").value = name;
+        selectedPrice = price;
+    }
+
+    function placeOrder() {
+        let product = document.getElementById("product").value;
+        let qty = document.getElementById("qty").value;
+
+        if (product === "" || qty === "") {
+            alert("Please select product & quantity!");
+            return;
         }
 
-        function trackOrder() {
-            alert("Your order is on the way 🚚");
+        let total = selectedPrice * qty;
+        currentOrderId = Math.floor(Math.random() * 10000);
+
+        alert("Order Created!\nProduct: " + product +
+              "\nQty: " + qty +
+              "\nTotal: ₹" + total +
+              "\nOrder ID: " + currentOrderId);
+    }
+
+    function makePayment() {
+        if (currentOrderId === "") {
+            alert("Place order first!");
+            return;
         }
-    </script>
+
+        let mode = document.getElementById("payment").value;
+
+        alert("Payment Successful via " + mode +
+              "\nOrder ID: " + currentOrderId);
+    }
+
+    function trackOrder() {
+        let id = document.getElementById("orderId").value;
+
+        if (id === "") {
+            alert("Enter Order ID!");
+            return;
+        }
+
+        alert("Order " + id + " is on the way 🚚");
+    }
+</script>
 
 </body>
 </html>
