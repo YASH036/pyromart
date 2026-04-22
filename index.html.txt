@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PyroMart Shop</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+
+    <h1>🔥 Welcome to PyroMart</h1>
+
+    <h2>🛍️ Products</h2>
+    <p>Rockets | Bombs | Sparklers | Flower Pots</p>
+
+    <h2>📦 Place Order</h2>
+    <input type="text" placeholder="Enter Product"><br><br>
+    <input type="number" placeholder="Quantity"><br><br>
+    <button onclick="placeOrder()">Place Order</button>
+
+    <h2>🚚 Track Order</h2>
+    <input type="text" placeholder="Enter Order ID"><br><br>
+    <button onclick="trackOrder()">Track</button>
+
+    <script>
+        function placeOrder() {
+            alert("Order Placed Successfully!");
+        }
+
+        function trackOrder() {
+            alert("Your order is on the way 🚚");
+        }
+    </script>
+
+</body>
+</html>
